@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoBlog - Berita & Analisis Kripto Terkini</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Berita, analisis, dan update terkini seputar cryptocurrency, Bitcoin, Ethereum, dan altcoin. Panduan investasi crypto untuk pemula hingga advanced.">
+    <meta name="keywords" content="bitcoin, ethereum, crypto, cryptocurrency, blockchain, trading, investasi">
+    <meta name="author" content="CryptoBlog">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://yourdomain.com/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourdomain.com/">
+    <meta property="og:title" content="CryptoBlog - Berita & Analisis Kripto Terkini">
+    <meta property="og:description" content="Berita, analisis, dan update terkini seputar cryptocurrency.">
+    <meta property="og:image" content="https://yourdomain.com/images/og-image.jpg">
+    <meta property="og:site_name" content="CryptoBlog">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://yourdomain.com/">
+    <meta name="twitter:title" content="CryptoBlog - Berita & Analisis Kripto Terkini">
+    <meta name="twitter:description" content="Berita, analisis, dan update terkini seputar cryptocurrency.">
+    <meta name="twitter:image" content="https://yourdomain.com/images/og-image.jpg">
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "CryptoBlog",
+        "url": "https://yourdomain.com/",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://yourdomain.com/search?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- TradingView Ticker -->
+    <div class="ticker-wrap" id="tradingTicker">
+        <div class="ticker">
+            <div class="ticker-item"><span class="ticker-symbol">GOLD</span><span class="ticker-price" id="price-GOLD">$2,340.50</span><span class="ticker-change up">+0.45%</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">BTC</span><span class="ticker-price" id="price-BTC">$67,420.00</span><span class="ticker-change up">+2.12%</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">ETH</span><span class="ticker-price" id="price-ETH">$3,520.80</span><span class="ticker-change up">+1.85%</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">XRP</span><span class="ticker-price" id="price-XRP">$0.6234</span><span class="ticker-change down">-0.32%</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">SOL</span><span class="ticker-price" id="price-SOL">$148.90</span><span class="ticker-change up">+5.67%</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">USDT</span><span class="ticker-price" id="price-USDT">$1.0002</span><span class="ticker-change">0.00%</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">USDC</span><span class="ticker-price" id="price-USDC">$0.9998</span><span class="ticker-change">-0.02%</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">ARB</span><span class="ticker-price" id="price-ARB">$1.1240</span><span class="ticker-change down">-1.24%</span></div>
+            <!-- Duplicate for seamless loop -->
+            <div class="ticker-item"><span class="ticker-symbol">GOLD</span><span class="ticker-price">$2,340.50</span><span class="ticker-change up">+0.45%</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">BTC</span><span class="ticker-price">$67,420.00</span><span class="ticker-change up">+2.12%</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">ETH</span><span class="ticker-price">$3,520.80</span><span class="ticker-change up">+1.85%</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">XRP</span><span class="ticker-price">$0.6234</span><span class="ticker-change down">-0.32%</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">SOL</span><span class="ticker-price">$148.90</span><span class="ticker-change up">+5.67%</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">USDT</span><span class="ticker-price">$1.0002</span><span class="ticker-change">0.00%</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">USDC</span><span class="ticker-price">$0.9998</span><span class="ticker-change">-0.02%</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">ARB</span><span class="ticker-price">$1.1240</span><span class="ticker-change down">-1.24%</span></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header" id="mainHeader">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">₿</span>
+                <span class="logo-text">Crypto<span>Blog</span></span>
+            </a>
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html" class="nav-link active">Beranda</a>
+                <a href="article.html" class="nav-link">Artikel</a>
+                <a href="#" class="nav-link">Analisis</a>
+                <a href="#" class="nav-link">Tutorial</a>
+                <a href="#" class="nav-link">Tentang</a>
+            </nav>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content scroll-animate" data-animation="fade-in">
+                <span class="hero-tag">🔥 Trending</span>
+                <h1 class="hero-title">Panduan Lengkap Investasi Cryptocurrency 2026</h1>
+                <p class="hero-desc">Pelajari strategi investasi crypto yang terbukti, analisis pasar terkini, dan tips mengamankan aset digital Anda dari para ahli industri.</p>
+                <div class="hero-cta">
+                    <a href="article.html" class="btn btn-primary">Baca Selengkapnya</a>
+                    <a href="#posts" class="btn btn-outline">Jelajahi Artikel</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-pattern"></div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content" id="posts">
+        <div class="container content-grid">
+            <!-- Left Sidebar (TOC - hidden on homepage, shown on article) -->
+            <aside class="sidebar-left">
+                <div class="sidebar-widget sticky-widget">
+                    <h3 class="widget-title">📊 Kategori</h3>
+                    <ul class="category-list">
+                        <li><a href="#"><span>Bitcoin</span><span class="count">12</span></a></li>
+                        <li><a href="#"><span>Ethereum</span><span class="count">8</span></a></li>
+                        <li><a href="#"><span>Altcoin</span><span class="count">15</span></a></li>
+                        <li><a href="#"><span>DeFi</span><span class="count">6</span></a></li>
+                        <li><a href="#"><span>NFT</span><span class="count">4</span></a></li>
+                        <li><a href="#"><span>Trading</span><span class="count">10</span></a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Posts Grid -->
+            <div class="posts-container">
+                <div class="section-header scroll-animate" data-animation="slide-up">
+                    <h2>Artikel Terbaru</h2>
+                    <p>Update terkini seputar dunia cryptocurrency dan blockchain</p>
+                </div>
+
+                <div class="posts-grid">
+                    <!-- Post 1 -->
+                    <article class="post-card scroll-animate" data-animation="fade-in" data-delay="0">
+                        <div class="post-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=600&h=400&fit=crop" alt="Bitcoin Analysis" loading="lazy">
+                            <span class="post-category">Bitcoin</span>
+                        </div>
+                        <div class="post-content">
+                            <div class="post-meta">
+                                <span class="post-date">24 April 2026</span>
+                                <span class="post-read">5 menit baca</span>
+                            </div>
+                            <h3 class="post-title">Bitcoin Tembus $67K: Apa yang Terjadi Selanjutnya?</h3>
+                            <p class="post-excerpt">Analisis teknis dan fundamental terhadap pergerakan Bitcoin yang menembus resistance kuat. Pelajari level-level kunci yang perlu diperhatikan trader dan investor.</p>
+                            <a href="article.html" class="read-more">Baca Selengkapnya →</a>
+                        </div>
+                    </article>
+
+                    <!-- Post 2 -->
+                    <article class="post-card scroll-animate" data-animation="fade-in" data-delay="100">
+                        <div class="post-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?w=600&h=400&fit=crop" alt="Ethereum" loading="lazy">
+                            <span class="post-category">Ethereum</span>
+                        </div>
+                        <div class="post-content">
+                            <div class="post-meta">
+                                <span class="post-date">23 April 2026</span>
+                                <span class="post-read">7 menit baca</span>
+                            </div>
+                            <h3 class="post-title">Ethereum 2.0: Upgrade yang Mengubah Segalanya</h3>
+                            <p class="post-excerpt">Dengan implementasi full sharding dan reduced gas fees, Ethereum kembali membuktikan dominasinya sebagai platform smart contract terdepan.</p>
+                            <a href="article.html" class="read-more">Baca Selengkapnya →</a>
+                        </div>
+                    </article>
+
+                    <!-- Post 3 -->
+                    <article class="post-card scroll-animate" data-animation="fade-in" data-delay="200">
+                        <div class="post-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=600&h=400&fit=crop" alt="Solana" loading="lazy">
+                            <span class="post-category">Altcoin</span>
+                        </div>
+                        <div class="post-content">
+                            <div class="post-meta">
+                                <span class="post-date">22 April 2026</span>
+                                <span class="post-read">4 menit baca</span>
+                            </div>
+                            <h3 class="post-title">Solana: The Ethereum Killer yang Bangkit Kembali</h3>
+                            <p class="post-excerpt">Setelah melewati masa-masa sulit, Solana menunjukkan pertumbuhan ekosistem yang mengesankan. Apakah ini saatnya FOMO?</p>
+                            <a href="article.html" class="read-more">Baca Selengkapnya →</a>
+                        </div>
+                    </article>
+
+                    <!-- Post 4 -->
+                    <article class="post-card scroll-animate" data-animation="fade-in" data-delay="0">
+                        <div class="post-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1642104704074-907c0698cbd9?w=600&h=400&fit=crop" alt="DeFi" loading="lazy">
+                            <span class="post-category">DeFi</span>
+                        </div>
+                        <div class="post-content">
+                            <div class="post-meta">
+                                <span class="post-date">21 April 2026</span>
+                                <span class="post-read">6 menit baca</span>
+                            </div>
+                            <h3 class="post-title">DeFi Yield Farming: Risiko vs Reward 2026</h3>
+                            <p class="post-excerpt">Panduan lengkap memilih protokol DeFi yang aman dan menguntungkan. Hindari rug pull dan smart contract vulnerabilities.</p>
+                            <a href="article.html" class="read-more">Baca Selengkapnya →</a>
+                        </div>
+                    </article>
+
+                    <!-- Post 5 -->
+                    <article class="post-card scroll-animate" data-animation="fade-in" data-delay="100">
+                        <div class="post-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1620321023374-d1a68fbc720d?w=600&h=400&fit=crop" alt="Trading" loading="lazy">
+                            <span class="post-category">Trading</span>
+                        </div>
+                        <div class="post-content">
+                            <div class="post-meta">
+                                <span class="post-date">20 April 2026</span>
+                                <span class="post-read">8 menit baca</span>
+                            </div>
+                            <h3 class="post-title">Strategi Trading Crypto untuk Pemula</h3>
+                            <p class="post-excerpt">Dari DCA hingga swing trading, pelajari strategi yang cocok untuk berbagai profil risiko dan modal investasi Anda.</p>
+                            <a href="article.html" class="read-more">Baca Selengkapnya →</a>
+                        </div>
+                    </article>
+
+                    <!-- Post 6 -->
+                    <article class="post-card scroll-animate" data-animation="fade-in" data-delay="200">
+                        <div class="post-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1639322537228-f710d846310a?w=600&h=400&fit=crop" alt="Security" loading="lazy">
+                            <span class="post-category">Security</span>
+                        </div>
+                        <div class="post-content">
+                            <div class="post-meta">
+                                <span class="post-date">19 April 2026</span>
+                                <span class="post-read">5 menit baca</span>
+                            </div>
+                            <h3 class="post-title">Cara Aman Menyimpan Crypto: Wallet Guide</h3>
+                            <p class="post-excerpt">Perbandingan hardware wallet, software wallet, dan custodial exchange. Pilih yang paling sesuai dengan kebutuhan keamanan Anda.</p>
+                            <a href="article.html" class="read-more">Baca Selengkapnya →</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="pagination scroll-animate" data-animation="fade-in">
+                    <a href="#" class="page-btn active">1</a>
+                    <a href="#" class="page-btn">2</a>
+                    <a href="#" class="page-btn">3</a>
+                    <span class="page-dots">...</span>
+                    <a href="#" class="page-btn">12</a>
+                    <a href="#" class="page-btn next">Selanjutnya →</a>
+                </div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <aside class="sidebar-right">
+                <div class="sidebar-widget sticky-widget">
+                    <h3 class="widget-title">🔥 Populer</h3>
+                    <div class="popular-posts">
+                        <a href="article.html" class="popular-item">
+                            <span class="popular-num">01</span>
+                            <div class="popular-info">
+                                <h4>Cara Membaca Candlestick Pattern</h4>
+                                <span>2.4k views</span>
+                            </div>
+                        </a>
+                        <a href="article.html" class="popular-item">
+                            <span class="popular-num">02</span>
+                            <div class="popular-info">
+                                <h4>Memahami RSI dan MACD</h4>
+                                <span>1.8k views</span>
+                            </div>
+                        </a>
+                        <a href="article.html" class="popular-item">
+                            <span class="popular-num">03</span>
+                            <div class="popular-info">
+                                <h4>Tokenomics: Apa yang Perlu Diketahui</h4>
+                                <span>1.5k views</span>
+                            </div>
+                        </a>
+                        <a href="article.html" class="popular-item">
+                            <span class="popular-num">04</span>
+                            <div class="popular-info">
+                                <h4>Airdrop Hunting Guide 2026</h4>
+                                <span>1.2k views</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sidebar-widget sticky-widget">
+                    <h3 class="widget-title">📢 Newsletter</h3>
+                    <p class="widget-text">Dapatkan analisis pasar mingguan langsung ke inbox Anda.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Terima kasih telah berlangganan!');">
+                        <input type="email" placeholder="Email Anda" required>
+                        <button type="submit" class="btn btn-primary btn-full">Langganan</button>
+                    </form>
+                </div>
+
+                <div class="sidebar-widget sticky-widget">
+                    <h3 class="widget-title">🏷️ Tags</h3>
+                    <div class="tag-cloud">
+                        <a href="#" class="tag">Bitcoin</a>
+                        <a href="#" class="tag">Ethereum</a>
+                        <a href="#" class="tag">Trading</a>
+                        <a href="#" class="tag">DeFi</a>
+                        <a href="#" class="tag">NFT</a>
+                        <a href="#" class="tag">Blockchain</a>
+                        <a href="#" class="tag">Altcoin</a>
+                        <a href="#" class="tag">Web3</a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- AI Widget -->
+    <div class="ai-widget" id="aiWidget">
+        <button class="ai-toggle" id="aiToggle" aria-label="AI Assistant">
+            <span class="ai-icon">🤖</span>
+            <span class="ai-pulse"></span>
+        </button>
+        <div class="ai-chat" id="aiChat">
+            <div class="ai-header">
+                <div class="ai-avatar">
+                    <span>🤖</span>
+                    <div class="ai-status"></div>
+                </div>
+                <div class="ai-info">
+                    <h4>CryptoAI</h4>
+                    <span>Asisten Pintar</span>
+                </div>
+                <button class="ai-close" id="aiClose">×</button>
+            </div>
+            <div class="ai-messages" id="aiMessages">
+                <div class="ai-message ai-bot">
+                    <div class="ai-bubble">
+                        <p>Halo! Saya CryptoAI, asisten pintar Anda seputar cryptocurrency. Saya bisa berpikir dan belajar dari percakapan kita. Ada yang bisa saya bantu? 😊</p>
+                    </div>
+                    <span class="ai-time">Baru saja</span>
+                </div>
+            </div>
+            <div class="ai-typing" id="aiTyping">
+                <span></span><span></span><span></span>
+            </div>
+            <div class="ai-input-area">
+                <input type="text" id="aiInput" placeholder="Tanyakan tentang crypto..." autocomplete="off">
+                <button id="aiSend" aria-label="Kirim">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </div>
+            <div class="ai-footer">
+                <small>🧠 AI ini berpikir mandiri tanpa API eksternal</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon">₿</span>
+                        <span class="logo-text">Crypto<span>Blog</span></span>
+                    </a>
+                    <p>Sumber informasi terpercaya seputar cryptocurrency, blockchain, dan teknologi finansial terbaru.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Twitter">𝕏</a>
+                        <a href="#" aria-label="Telegram">✈️</a>
+                        <a href="#" aria-label="Discord">💬</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Tautan Cepat</h4>
+                    <ul>
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="article.html">Artikel</a></li>
+                        <li><a href="#">Analisis</a></li>
+                        <li><a href="#">Tutorial</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Sumber Belajar</h4>
+                    <ul>
+                        <li><a href="#">Crypto untuk Pemula</a></li>
+                        <li><a href="#">Technical Analysis</a></li>
+                        <li><a href="#">Risk Management</a></li>
+                        <li><a href="#">Glosarium</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Disclaimer</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Kontak</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p> CryptoBlog. All rights reserved. Bukan saran keuangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/ai-chat.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
